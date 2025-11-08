@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
+/* Correction de la faute de frappe ici */
+@source "./src/**/*.{js,ts,jsx,tsx,mdx}";
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    --background: #fcf9f4; /* Brand Cream */
+    --foreground: #0e3a35; /* Brand Green */
+
+    /* --- VOS COULEURS AJOUTÉES MANUELLEMENT --- */
+    --brand-green: #0e3a35;
+    --brand-red: #d9534f;
+    --brand-cream: #fcf9f4;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), sans-serif;
+}
+
+@layer utilities {
+    .section-padding {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+    }
+    @media (min-width: 640px) {
+        .section-padding {
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+    }
+    @media (min-width: 1024px) {
+        .section-padding {
+            padding-left: 2rem;
+            padding-right: 2rem;
+            padding-top: 6rem;
+            padding-bottom: 6rem;
+        }
+    }
 }
